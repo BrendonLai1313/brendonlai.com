@@ -18,6 +18,9 @@ export interface ConversionEntry {
   name: { zh: string; en: string };
   desc: { zh: string; en: string };
   cta: { zh: string; en: string };
+  // 選填：首頁大卡片改為前往站內錨點（不離開本站）。留空 → 卡片直接開 url。
+  // Footer 入口條、實證出口、llms.txt 仍然用 url。
+  cardHref?: { zh: string; en: string };
 }
 
 // 轉化收口入口（與 public/llms.txt 完全一致）
@@ -35,6 +38,8 @@ export const CONVERSION_ENTRIES: ConversionEntry[] = [
       en: 'Market entry, channel building and hands-on support for industrial products entering Southeast Asia.',
     },
     cta: { zh: '预约咨询', en: 'Book a consult' },
+    // 2026-12-31：sea-leap.com 重做之前，首頁「预约咨询」先去本站聯絡區。
+    cardHref: { zh: '/#contact', en: '/en/#contact' },
   },
   {
     key: 'gai-store',
@@ -55,9 +60,9 @@ export const CONTACT = {
   whatsapp: '8615017959223',
   // 微信號（搜索用）。
   wechatId: 'brendonlky',
-  // 把二維碼圖片放到 public/wechat-qr.png，然後填入 '/wechat-qr.png'。
+  // 二維碼圖片在 public/wechat-qr.png；換圖時直接覆蓋該檔案。
   // 留空 → 彈窗改為引導文字，不再出現「請放入圖片」佔位符。
-  wechatQr: '',
+  wechatQr: '/wechat-qr.png',
   // 對外 Email。
   email: 'info@brendonlai.com',
 };
