@@ -67,15 +67,15 @@ const t = isEn
         <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
           {CONVERSION_ENTRIES.map((e) => (
             <a
-              href={e.url}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={e.cardHref ? (isEn ? e.cardHref.en : e.cardHref.zh) : e.url}
+              target={e.cardHref ? undefined : '_blank'}
+              rel={e.cardHref ? undefined : 'noopener noreferrer'}
               class="group bg-white rounded-2xl border border-stone-200 p-7 shadow-sm hover:border-hk-accent hover:-translate-y-1 hover:shadow-lg transition duration-300 flex flex-col"
             >
               <div class="w-12 h-12 rounded-xl bg-hk-accent/10 text-hk-accent flex items-center justify-center mb-5">
                 <i class={`fas ${e.icon} text-xl`} />
               </div>
-              <p class="text-xs font-mono tracking-widest text-stone-400 mb-1">{e.brand}</p>
+              {!e.cardHref && <p class="text-xs font-mono tracking-widest text-stone-400 mb-1">{e.brand}</p>}
               <h3 class="text-xl font-black text-hk-primary mb-2">{isEn ? e.name.en : e.name.zh}</h3>
               <p class="text-sm text-stone-600 leading-relaxed flex-1">{isEn ? e.desc.en : e.desc.zh}</p>
               <span class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-hk-accent">

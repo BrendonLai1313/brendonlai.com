@@ -24,6 +24,8 @@ const t = isEn
       modalTitle: 'Add on WeChat',
       modalDesc: 'Scan the QR code below',
       modalDescId: 'or search WeChat ID',
+      copyId: 'Copy WeChat ID',
+      copied: 'Copied. Search for it in WeChat.',
       qrPending: 'The WeChat QR code will be published here shortly.',
       aiNote: 'Soon, my AI assistant will be here to handle inquiries around the clock.',
     }
@@ -38,6 +40,8 @@ const t = isEn
       modalTitle: '添加 WeChat',
       modalDesc: '扫描下方二维码',
       modalDescId: '或搜索微信号',
+      copyId: '复制微信号',
+      copied: '已复制，到微信搜索添加',
       qrPending: '微信二维码稍后将在此公布。',
       aiNote: '未来，这里将接入我的 AI 助理，为您提供全天候的自动化对接。',
     };
@@ -107,6 +111,11 @@ const t = isEn
                         {t.qrPending}
                     </div>
                 )}
+                {CONTACT.wechatId && (
+                    <button id="copy-wechat" type="button" data-id={CONTACT.wechatId} data-copied={t.copied} class="mt-4 w-full min-h-11 px-6 py-3 rounded-lg border border-stone-300 text-hk-primary font-bold hover:border-hk-primary transition">
+                        <span aria-live="polite">{t.copyId}</span>
+                    </button>
+                )}
             </div>
         </div>
     )}
@@ -146,6 +155,34 @@ const t = isEn
             if (e.target === wechatModal) {
                 closeModal();
             }
+        });
+    }
+
+    // 复制微信号（剪贴板 API 不可用时退回 execCommand）
+    const copyBtn = document.getElementById('copy-wechat');
+    if (copyBtn) {
+        const label = copyBtn.firstElementChild;
+        const original = label.textContent;
+        let timer;
+        copyBtn.addEventListener('click', async () => {
+            const id = copyBtn.dataset.id;
+            let ok = false;
+            try {
+                await navigator.clipboard.writeText(id);
+                ok = true;
+            } catch {
+                const input = document.createElement('textarea');
+                input.value = id;
+                input.style.position = 'fixed';
+                input.style.opacity = '0';
+                document.body.appendChild(input);
+                input.select();
+                ok = document.execCommand('copy');
+                input.remove();
+            }
+            label.textContent = ok ? copyBtn.dataset.copied : id;
+            clearTimeout(timer);
+            timer = setTimeout(() => { label.textContent = original; }, 3000);
         });
     }
 </script>

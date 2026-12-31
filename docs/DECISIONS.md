@@ -35,6 +35,7 @@
 
 - **2026-10-21** 转化入口只剩 **sea-leap.com** 同 **gai-store.com**（PR #7）。
 - **2026-10-21** hoff-industrial.com **撤出**转化入口。域名仍属 Brendon；日后如转指向佢自己嘅新业务，再加返 `site.ts` 嘅 `CONVERSION_ENTRIES`（记得同步 key 型别同 `llms.txt`）。
+- **2026-12-31** 首页「预约咨询」卡片暂时改去本站 `#contact`（sea-leap.com 仍系英文旧站，重做后移除 `site.ts` 嘅 `cardHref` 就还原）。微信二维码已上载。
 - `#conversion` 锚点由 `ConversionEntries` 独家拥有，唔可以移走或条件渲染。
 
 ## 4. 数字与事实
