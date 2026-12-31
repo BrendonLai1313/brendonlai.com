@@ -3,7 +3,7 @@
 // -----------------------------------------------------------------------------
 // 全站唯一的「轉化出口」渲染處，資料全部來自 src/data/site.ts（數量跟隨陣列長度）。
 // 有兩個樣式：
-//   variant="full"    → 首頁第一屏下方的大區塊（卡片式，帶說明）
+//   variant="full"    → 首頁聯絡區上方（目錄列表式，帶說明）
 //   variant="compact" → 全站 Footer 的固定入口條（深色底）
 // 只要改 site.ts 的 CONVERSION_ENTRIES，兩種版位同步更新。
 // -----------------------------------------------------------------------------
@@ -17,15 +17,11 @@ const isEn = Astro.currentLocale === 'en';
 
 const t = isEn
   ? {
-      eyebrow: 'Plan small. Move fast.',
-      h2: 'Two ways I can add value to your business today',
-      sub: 'Simple and to the point — pick the one that fits where you are right now.',
+      h2: 'Need advice, or need products?',
       compactTitle: 'Work with me',
     }
   : {
-      eyebrow: '小心规划，小步快跑',
-      h2: '两个今天就能为你企业增值的入口',
-      sub: '简单明了，一针见血 —— 按你现在的情况，挑一个走进去。',
+      h2: '想出海，还是想采购？',
       compactTitle: '转化入口',
     };
 ---
@@ -57,30 +53,21 @@ const t = isEn
       </div>
     </div>
   ) : (
-    <section id="conversion" class="py-20 md:py-24 bg-stone-50 border-y border-stone-200/60">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="text-center mb-12">
-          <p class="text-xs font-bold tracking-[0.28em] text-hk-accent mb-4">{t.eyebrow}</p>
-          <h2 class="text-3xl md:text-4xl font-black text-hk-primary mb-4">{t.h2}</h2>
-          <p class="text-stone-500 max-w-2xl mx-auto leading-relaxed">{t.sub}</p>
-        </div>
-        <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+    <section id="conversion" class="pb-15 md:pb-22 scroll-mt-20 text-[#17201d]">
+      <div class="max-w-[1240px] mx-auto px-5 md:px-6">
+        <h2 class="text-[28px] md:text-[42px] leading-tight font-black text-balance">{t.h2}</h2>
+        <div class="mt-8 md:mt-10 border-y-2 border-[#17201d] divide-y divide-[#c3cdc8]">
           {CONVERSION_ENTRIES.map((e) => (
             <a
               href={e.cardHref ? (isEn ? e.cardHref.en : e.cardHref.zh) : e.url}
               target={e.cardHref ? undefined : '_blank'}
               rel={e.cardHref ? undefined : 'noopener noreferrer'}
-              class="group bg-white rounded-2xl border border-stone-200 p-7 shadow-sm hover:border-hk-accent hover:-translate-y-1 hover:shadow-lg transition duration-300 flex flex-col"
+              class="group grid md:grid-cols-[3fr_6fr_3fr] gap-x-10 gap-y-2 py-6 text-[17px] leading-relaxed"
             >
-              <div class="w-12 h-12 rounded-xl bg-hk-accent/10 text-hk-accent flex items-center justify-center mb-5">
-                <i class={`fas ${e.icon} text-xl`} />
-              </div>
-              {!e.cardHref && <p class="text-xs font-mono tracking-widest text-stone-400 mb-1">{e.brand}</p>}
-              <h3 class="text-xl font-black text-hk-primary mb-2">{isEn ? e.name.en : e.name.zh}</h3>
-              <p class="text-sm text-stone-600 leading-relaxed flex-1">{isEn ? e.desc.en : e.desc.zh}</p>
-              <span class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-hk-accent">
-                {isEn ? e.cta.en : e.cta.zh}
-                <i class="fas fa-arrow-right text-xs group-hover:translate-x-1 transition-transform" />
+              <h3 class="text-[21px] font-black">{isEn ? e.name.en : e.name.zh}</h3>
+              <p>{isEn ? e.desc.en : e.desc.zh}</p>
+              <span class="font-bold underline underline-offset-4 group-hover:no-underline md:text-right">
+                {isEn ? e.cta.en : e.cta.zh}{!e.cardHref && ` ${e.brand}`}
               </span>
             </a>
           ))}

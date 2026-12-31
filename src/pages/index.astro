@@ -1,29 +1,19 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Hero from '../components/Hero.astro';
-import ConversionEntries from '../components/ConversionEntries.astro';
-import Facets from '../components/Facets.astro';
-import Milestones from '../components/Milestones.astro';
-import ProofPoints from '../components/ProofPoints.astro';
-import Contact from '../components/Contact.astro';
+import HomePage from '../components/HomePage.astro';
 import { siteJsonLd } from '../data/schema';
 
 const siteSchema = siteJsonLd('zh');
 ---
 
 <Layout
-  title="Brendon Lai | AI 驱动的精干团队，帮中国工业落地东南亚"
-  description="Brendon Lai —— AI 驱动的精干团队，帮中国工业落地东南亚。三个实证：东南亚工业品公司从 0 搭建、跨境出海合规工具、与孩子用 AI 拍品格动画。"
+  title="Brendon Lai | 中国工业品出海东南亚的实战顾问"
+  description="做了 20 多年工业品（MRO）销售。先聊清楚产品适不适合东南亚、用哪种方式进入、风险在哪里，再决定钱和人花在哪里。"
   canonicalPath="/"
-  mainClass=""
+  mainClass="pt-[77px]"
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(siteSchema)} />
   </Fragment>
-  <Hero />
-  <ProofPoints />
-  <ConversionEntries />
-  <Facets />
-  <Milestones />
-  <Contact />
+  <HomePage />
 </Layout>

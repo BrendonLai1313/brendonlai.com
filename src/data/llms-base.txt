@@ -1,7 +1,7 @@
-# Brendon Lai — brendonlai.com | AI 驱动的精干团队，帮中国工业落地东南亚
+# Brendon Lai — brendonlai.com | 中国工业品出海东南亚的实战顾问
 
-> Brendon Lai 帮中国工业企业进入东南亚。他的主张是「AI 驱动的精干团队」：速度交给 AI，判断留给人——把 AI 落地在制造企业的传统流程（选型、报价、合规文件、交付跟进），让同一套流程更快、更准、更少出错。这个网站是他的个人 IP 枢纽，持续输出工业出海、AI 自动化与AI 落地服务生产企业的实战内容。
-> Brendon Lai helps Chinese industrial companies enter Southeast Asia. His thesis is "an AI-driven lean team": speed goes to AI, judgement stays with people — putting AI to work on manufacturers' traditional workflows (product selection, quoting, compliance documents, delivery follow-up) so they run faster, more accurately and with fewer errors. This site is his personal IP hub, publishing field notes on industrial expansion, AI automation and AI-driven team operations.
+> Brendon Lai 帮中国工业企业进入东南亚。他做了 20 多年工业品（MRO）销售，主张先咨询、降低失败风险，再用最合适的方式进入东南亚市场。背后是「AI 驱动的精干团队」：速度交给 AI，判断留给人——把 AI 落地在制造企业的传统流程（选型、报价、合规文件、交付跟进），让同一套流程更快、更准、更少出错。这个网站是他的个人 IP 枢纽，持续输出工业出海、AI 自动化与AI 落地服务生产企业的实战内容。
+> Brendon Lai helps Chinese industrial companies enter Southeast Asia. With 20+ years selling industrial (MRO) products, he starts with a conversation: lower the risk of failure first, then choose the way into Southeast Asia that suits the product. Behind him is "an AI-driven lean team": speed goes to AI, judgement stays with people — putting AI to work on manufacturers' traditional workflows (product selection, quoting, compliance documents, delivery follow-up) so they run faster, more accurately and with fewer errors. This site is his personal IP hub, publishing field notes on industrial expansion, AI automation and AI-driven team operations.
 
 ## 三个实证 / Three proofs
 
@@ -14,7 +14,7 @@
 
 ## 中文（简体）
 
-- [首页](https://brendonlai.com/)：AI 驱动的精干团队，帮中国工业落地东南亚；三个实证。
+- [首页](https://brendonlai.com/)：出海前要先答的四个问题、三种进入方式、Brendon 的经历、两个现场案例和联系方式。
 - [关于 Brendon](https://brendonlai.com/about-brendon)：人生时间线。2000 年起在香港做工业品销售：日系电子元件（Sumida、United Chemi-Con）、欧洲目录分销（RS Components）、中国电子元器件平台（猎芯网）、德国工具品牌（Hoffmann Group 马来西亚销售总监，2020–2025；任内 36 个月营业额 +44%、团队 −43%），再到 2025 年起以 AI 驱动的工业出海服务。RS Components 期间任华南区销售总监，2015 财年连续四季获香港区 Top Sales。
 - [Brendon Hub 内容书架](https://brendonlai.com/hub)：内容枢纽，索引所有视频 / 文章 / 短文；含「方法论手册」柜（SOP 与清单）（飞轮索引层）。
 - [专栏](https://brendonlai.com/insights)：长文根据地。
@@ -22,7 +22,7 @@
 
 ## English
 
-- [Home](https://brendonlai.com/en/)：An AI-driven lean team helping Chinese industry land in Southeast Asia; three proofs.
+- [Home](https://brendonlai.com/en/)：Four questions to answer before entering Southeast Asia, three ways in, Brendon's background, two on-site cases and how to get in touch.
 - [About Brendon](https://brendonlai.com/en/about-brendon)：Life timeline. Industrial sales in Hong Kong since 2000: Japanese components (Sumida, United Chemi-Con), European catalogue distribution (RS Components), a Chinese components platform (ichunt), a German tool brand (Sales Director, Hoffmann Group Malaysia, 2020–2025; +44% turnover with a 43% smaller team over 36 months), then, from 2025, AI-driven go-global services for industry. South China Sales Director at RS Components, with Hong Kong Top Sales four quarters running in FY15.
 - [Brendon Hub](https://brendonlai.com/en/hub)：The content hub indexing all videos / articles / shorts; includes the "Methodology" cabinet (SOPs & checklists).
 - [Insights](https://brendonlai.com/en/insights)：Long-form home base.

@@ -5,7 +5,7 @@
 
 ## 1. 呢個站係咩
 
-- Brendon Lai 嘅個人 IP 樞紐：一條主線「AI 驅動的精幹團隊，幫中國工業落地東南亞」（2026-11-03 起取代「一個人 × AI」，唔再強調一人公司，見 DECISIONS §1），導流去轉化入口（sea-leap.com、gai-store.com）。hoff-industrial.com 已於 2026-10-21 撤出轉化入口，見 `docs/DECISIONS.md`。
+- Brendon Lai 嘅個人 IP 樞紐：一條主線「AI 驅動的精幹團隊，幫中國工業落地東南亞」（2026-11-03 起取代「一個人 × AI」，唔再強調一人公司，見 DECISIONS §1；2026-12-31 起首頁首屏改為先講客戶風險，精幹團隊只作解釋），導流去轉化入口（sea-leap.com、gai-store.com）。hoff-industrial.com 已於 2026-10-21 撤出轉化入口，見 `docs/DECISIONS.md`。
 - Astro 6.1.3 純靜態站 + Tailwind CSS 4.2.2（CSS-first `@theme`，冇 `tailwind.config.mjs`）。Node ≥ 22.12。
 - 主工程就係呢個 repo 嘅根目錄（本機路徑 `REF_Brendonlai.com_Content_Hub_底层架构/website_engine/`）。Google Drive 頂層嗰個 `web/` 係廢棄舊版，唔好參考、唔好照抄。
 - `README.md` 仍係 Astro 範本原文，唔可信；以呢份文件為準。
@@ -33,7 +33,7 @@
 
 - **`src/data/site.ts` 係唯一真理源**：轉化入口網址、聯絡方式、社群、表單全部喺度改，唔好喺 component 寫死 `https://gai-store.com` 之類。空字串 = 隱藏該項，係刻意設計，唔好加返 `href="#"` 或假資料。
 - **中英文係兩份獨立檔案**：改 `src/pages/x.astro` 就要同步改 `src/pages/en/x.astro`；component 內 `isEn ? {} : {}` 兩個分支都要改。`/projects` 同 `/about-brendon` 最易漏。
-- **`#conversion` 錨點**由 `ConversionEntries` 獨家擁有，全站 fallback 連結都靠佢；首頁唔可以移走或條件渲染呢個區塊。`Contact` 保持喺頁尾。
+- **`#conversion` 錨點**由 `ConversionEntries` 獨家擁有，全站 fallback 連結都靠佢；首頁唔可以移走或條件渲染呢個區塊。`Contact` 保持喺頁尾；首頁嘅 `#contact` 喺 `HomePage.astro` 入面。
 - 新 `<section>` 要加 `scroll-mt-*`（Header 係 fixed）。
 - content collection（`src/content.config.ts`）係嚴格驗證：新欄位一定要 `.optional()`，否則現有 md 全部 build fail。
 - 唔好引入 View Transitions（`projects.astro` 嘅 `is:global` body 背景會殘留全站）。
@@ -62,6 +62,7 @@
 1. Hub：`content.config.ts` 加可選欄位 `project`；修正《一人公司第一课》摘要嘅紅線字眼；修 `Facets` 中文第三個標籤。
 2. 首頁：新增「三個實證」區塊（資料放 `src/data/proofs.ts`），次序改為 Hero → 三個實證 → 轉化入口 → Facets → Milestones → Contact；`MatrixPreview` 移離首頁；更新 `<title>` 同 `llms.txt`。
 3. `/projects`：先抽成 `src/data/projects.ts` + `CaseFile.astro`，再改為三個案例（A 東南亞 0→1 公司、B GAI 跨境出海、C EduStory）；導航中文「在途项目」改「实证案例」。
+   - 第 2 步嘅首頁次序已於 2026-12-31 取代：首頁內容集中喺 `src/components/HomePage.astro`，見 DECISIONS §1。
 4. 每條新片上線後，喺 `src/content/books/` 加一篇並標 `project`。
 
 每一步都要 Brendon 確認先做下一步。
