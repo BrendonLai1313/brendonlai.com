@@ -34,6 +34,10 @@ const altPath =
   Astro.props.altHref ??
   (isEn ? path.replace(/^\/en(?=\/|$)/, '') || '/' : path === '/' ? '/en/' : `/en${path}`);
 const altLabel = isEn ? '中文' : 'EN';
+
+// 固定的联系按钮：去首页联系区（二维码在那里）
+const contact = { href: `${lp('/')}#contact`, label: isEn ? 'Contact' : '联系我' };
+const contactClass = 'inline-flex items-center min-h-11 px-4 border-2 border-[#17201d] bg-[#f7c600] text-[#17201d] text-sm font-bold hover:bg-[#17201d] hover:text-white transition';
 ---
 
 <header class="fixed w-full top-0 bg-hk-bg/90 backdrop-blur-md z-50 border-b border-stone-200/60 transition-all duration-300">
@@ -47,16 +51,20 @@ const altLabel = isEn ? '中文' : 'EN';
                 class="h-10 w-10 mr-2 shrink-0 object-contain"
             /> Brendon <span class="text-hk-accent ml-1">.</span>
         </a>
-        <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-stone-600">
+        <nav class="hidden md:flex items-center space-x-4 lg:space-x-8 text-sm font-medium text-stone-600">
             {nav.map((item) => (
                 <a href={item.href} class="hover:text-hk-accent transition">{item.label}</a>
             ))}
             <a href={altPath} class="px-3 py-1.5 border border-stone-300 rounded-md text-xs font-bold text-stone-500 hover:border-hk-accent hover:text-hk-accent transition">{altLabel}</a>
+            <a href={contact.href} class={contactClass}>{contact.label}</a>
         </nav>
         <!-- 手机端菜单按钮 -->
-        <button class="md:hidden text-hk-primary text-xl" id="mobile-menu-btn">
-            <i class="fas fa-bars"></i>
-        </button>
+        <div class="md:hidden flex items-center gap-2">
+            <a href={contact.href} class={contactClass}>{contact.label}</a>
+            <button class="min-h-11 min-w-11 text-hk-primary text-xl" id="mobile-menu-btn" aria-label={isEn ? 'Menu' : '菜单'}>
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
     </div>
 
     <!-- 手机端下拉菜单 -->
